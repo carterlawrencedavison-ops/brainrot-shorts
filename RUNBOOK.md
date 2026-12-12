@@ -20,6 +20,22 @@ Run every `python3 make.py ...` with those variables exported (prefix them on th
 - Each idea: a hook in the first 2 seconds, a twist, and a loop ending whose last line flows back into the first line.
 - At least one of the 3 includes an early **YOU CHOOSE** A/B choice that shows both results (see `choices.py`, examples v31 v33 v35 v38).
 
+## 2b. Batch mix and the "In this town" story format (Carter's main reference: the SensBlox channel)
+Each batch of 3 = **2 "In this town" story Shorts + 1 trend loop**.
+
+**"In this town" story Short (60–100 s, ~170–260 words, 8–10 beats)**, in the style of SensBlox and similar channels:
+1. Hook (0–2 s): `In this town, <one strange rule>.` Show the rule on screen as a stamp.
+2. 2–3 quick gags of how the town lives with the rule (one short sentence each, a new picture every 1–2 s).
+3. `Me? I'm <name>. The only one who <breaks / can't follow the rule>.` (first person narrator, a kid or teen)
+4. `But one day…` the inciting event.
+5. Escalation in 2–3 beats (stakes go up each time; reuse earlier gags as callbacks).
+6. Twist, then a funny or heart-hitting ending; last line is a comment hook or loops back to "In this town".
+Rules: one short sentence per line, numbers as words, deadpan delivery (mostly `[n]` and `[flat]`, `[drama]` for the twist), one camera per shot, cut on every line, characters' faces readable.
+Captions: set `CAPTION_WORDS = 1` (big word-at-a-time white captions with black outline) for story Shorts.
+Rules must be original. Take inspiration from the *kind* of rules that are trending (counters above heads, colour-changing hair when lying, one-block islands, paying to speak, age on your forehead…) but never copy another channel's story or script.
+
+**Trend loop (24–35 s)**: the format from v36–v39: a trending meme/format, hook in 2 s, at least one YOU CHOOSE, last line flows into the first.
+
 ## 3. Build each Short
 Claim numbers first: `git pull --rebase`, next number = highest `vNN.py` in `engine/` + 1, commit 3 stub files (`vNN.py` with just a docstring) and push straight away so a parallel run can't take the same numbers (if the push is rejected, pull and pick again). Copy the structure of the newest files (v37 = scoreboard game show, v38 = choice + fantasy world, v39 = montage story).
 
@@ -29,7 +45,7 @@ HOOK = None; VOICE = 'northern'; HANDHELD = True; GRADE = True; EXPRESSIVE = Tru
 MUSIC = 'trap' | 'xmas' | 'lofi' | 'party' ; BPM ; MUSIC_GAIN 0.12-0.15
 CAP_FIX = {spoken: shown}  (e.g. numbers as digits)   HIGHLIGHT = [lower-case caption words to colour]
 ```
-**Target length 24-35 s** (never over 58 s). Short punchy lines.
+**Length:** trend loop 24–35 s; story Short 60–100 s (YouTube allows Shorts up to 3 min; keep under 110 s). Short punchy lines.
 
 **SHOTS** = list of `dict(say=..., fn=..., music=0..1.2, sfx=lambda d, v: [(time, name, gain)], pad=seconds)`.
 - `say` delivery tags: `[n]` normal, `[up]`, `[hype]`, `[q]` question, `[flat]` deadpan, `[drama]`, `[fast]`, `[whisper]`, `[punch]`, `[sad]`.

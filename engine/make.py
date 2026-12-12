@@ -66,14 +66,14 @@ def build_timeline(mod):
         if marks:
             for m0, m1, txt in marks:
                 for k_, r_ in fix.items(): txt = txt.replace(k_, r_)
-                ch = chunks_for(txt, s.get('cw', 3))
+                ch = chunks_for(txt, s.get('cw', getattr(mod, 'CAPTION_WORDS', 3)))
                 ws = [weight(c) for c in ch]; tot = sum(ws); acc = 0.0
                 for c, w_ in zip(ch, ws):
                     c0 = pre + m0 + (m1 - m0) * acc / tot
                     acc += w_
                     caps.append((c0, pre + m0 + (m1 - m0) * acc / tot, c))
         elif cap:
-            ch = chunks_for(cap, s.get('cw', 3))
+            ch = chunks_for(cap, s.get('cw', getattr(mod, 'CAPTION_WORDS', 3)))
             ws = [weight(c) for c in ch]; tot = sum(ws)
             acc = 0.0
             for c, w_ in zip(ch, ws):
