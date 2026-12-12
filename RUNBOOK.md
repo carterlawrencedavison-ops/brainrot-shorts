@@ -1,0 +1,67 @@
+# Daily Shorts runbook
+
+You are making and posting brainrot/meme YouTube Shorts for Carter's channel, unattended. Carter has asked for this to be fully automatic: **3 Shorts per run, published publicly at the run's target time** (08:30, 14:00 or 18:00 UK time). Nobody is watching, so take the most reasonable choice at each step and report at the end.
+
+## 0. Setup (every run)
+```
+cd <repo> && bash setup.sh          # installs packages, downloads Voice 8, smoke-tests (~1-2 min)
+export SHORTS_TTS=$HOME/shorts_tts SHORTS_OUT=$HOME/shorts_out SHORTS_CACHE=$HOME/shorts_cache
+cd engine
+```
+Run every `python3 make.py ...` with those variables exported (prefix them on the same command line).
+
+## 1. Learn from the channel (5 min)
+- Read `history.md`: every idea already made. Never repeat a premise (a sequel/part 2 is allowed only for a proven winner).
+- Windsor connector `youtube`, account `149613`: `get_fields` then `get_data` for the last 14 days with `video_title, published_at, views, average_view_percentage, likes, comments`. Note what is working (avg % viewed is the key number: >70% great, <40% weak) and lean towards those formats.
+
+## 2. Find 3 ideas (research, ~10 min)
+- WebSearch (standard first, extended if thin) for what is trending **right now** on TikTok and YouTube Shorts: million-view meme formats, sounds, catchphrases, UK slang, challenges, seasonal moments (today's date matters). Ideas come from outside trends, not Carter's own channel.
+- The 3 ideas in one run must differ from each other in setting, cast and format (YouTube demonetises template-looking, mass-produced channels: vary the format every run).
+- Each idea: a hook in the first 2 seconds, a twist, and a loop ending whose last line flows back into the first line.
+- At least one of the 3 includes an early **YOU CHOOSE** A/B choice that shows both results (see `choices.py`, examples v31 v33 v35 v38).
+
+## 3. Build each Short
+Next number = highest `vNN.py` in `engine/` + 1. Copy the structure of the newest files (v37 = scoreboard game show, v38 = choice + fantasy world, v39 = montage story).
+
+**Module settings (always):**
+```
+HOOK = None; VOICE = 'northern'; HANDHELD = True; GRADE = True; EXPRESSIVE = True
+MUSIC = 'trap' | 'xmas' | 'lofi' | 'party' ; BPM ; MUSIC_GAIN 0.12-0.15
+CAP_FIX = {spoken: shown}  (e.g. numbers as digits)   HIGHLIGHT = [lower-case caption words to colour]
+```
+**Target length 24-35 s** (never over 58 s). Short punchy lines.
+
+**SHOTS** = list of `dict(say=..., fn=..., music=0..1.2, sfx=lambda d, v: [(time, name, gain)], pad=seconds)`.
+- `say` delivery tags: `[n]` normal, `[up]`, `[hype]`, `[q]` question, `[flat]` deadpan, `[drama]`, `[fast]`, `[whisper]`, `[punch]`, `[sad]`.
+- sfx names: boom whoosh ding pop cheer riser cash thud snap door notif buzz scratch huss power_down sad_trombone.
+- `fn(t, d, G)` returns `dict(items=..., cam=..., env=..., ov=[...], shake, flash, flash_col, vig, cap_y, nocap, locked)`.
+  - items: lists from `box/ball/cyl` (lib.py) and builders. **Builders return lists: use `+`, never put a builder call inside `[...]`.**
+  - `character(M(T(x,y,z), Ry(yaw)), STYLE, pose, t)`; faces +z at yaw 0. Pose keys: mouth (smile grin flat open shock sad pant), eyes (open wide happy closed tired look), larm/rarm=(raise, spread), lleg/rleg, jump, lean, walk, hyaw/hpitch, rprop/lprop=fn(hand)->items, talk. Sitting: `SITC` (v19).
+  - Style keys: skin shirt sleeve pants shoes stripe hair=(col,'spiky'|'flat'|'curly'|'long'|'bun') hat=('cap'|'backcap'|'beanie'|'santa'|'headband', col) glasses tie scale head_extra=fn(hd)->items.
+  - overlays: `(img, x, y)` or `(img, x, y, alpha, scale)`; `ui.stamp(text, bg, fg, size)`, `ui.label_tag(...)`, `pop(t, t0)` (v19) for a pop-in scale. Choice: `C.choice_ov(...)`, then `C.banner_ov(t, 'A'|'B', text)` in the result shots.
+- Reusable sets/casts: v3 `lounge, lounge_env, bedroom, NAN, MUM, DAD`; v17 `classroom, class_env, kids, LEO, HALE, DESKS`; v21 `GRANDAD, GARY, THEO`; v26 `dinner, SEATS, seat_cam`; v1 `DEV, party_room, party_env`; v8 `chair, BRO`; lib2 `gamer_room, gamer_chair, dining_table, snowy_garden`; common `snowy_street, frame_cam, cam_lerp, cam`; lib `building, car, crowd, couch, tree_pine, gift, snow, ground, court`; lib3 rabbit, lib4 turkey/goose/chess/santa/grotto.
+
+**Quality loop (do not skip):**
+```
+python3 make.py vNN --timeline           # durations per line
+python3 make.py vNN --preview auto       # writes $SHORTS_OUT/prev_vNN_<t>.jpg
+```
+Combine the previews into one contact sheet (PIL, 270x480 tiles) and LOOK at it with Read. Fix and re-preview until every frame passes:
+- faces of the speaking characters are visible and reasonably large; nothing (furniture, tree, walls, props) blocks them
+- the camera is inside the room (no wall filling the frame) and not jammed into a character
+- caption (centre, y≈1180) does not cover a face: set `cap_y` (e.g. 1560) if it does; overlays sit in the top third
+- prefer `frame_cam(points_at_feet, direction, fov, margin, height)`; give `height` ≈ the tallest thing in shot
+Then render: `./queue.sh vNN` (max 2 at once; ~4 min each). Log: `$SHORTS_OUT/log_vNN.txt` ends with `DONE <path>`. Check the file with ffprobe: 1080x1920, has audio, under 60 s.
+
+## 4. Publish (Carter has authorised automatic public posting)
+1. Host the mp4s publicly: GitHub release on the public media repo (see `CONFIG.md`), one release per day, e.g. `gh release create day-YYYY-MM-DD --repo <media repo> --title ... --notes ...` (if it exists, `gh release upload ... --clobber`). URL: `https://github.com/<media repo>/releases/download/<tag>/<file>` (use file names with no spaces: `short-NN.mp4`).
+2. Windsor `execute_action`, connector `youtube`, action `upload_video`:
+   `video_url`, `title` (≤100 chars, ends with ` #shorts`), `description` (≤5000), `tags` (15-20), `made_for_kids: false`, `category_id: "23"`,
+   `privacy_status: "private"` + `publish_at: "<today>T08:30:00+00:00"` (or 14:00 / 18:00 UK; use +01:00 during British Summer Time) so YouTube makes it public at that exact time.
+   If that time has already passed, upload with `privacy_status: "public"` and no publish_at.
+3. Titles/descriptions style: packed with brainrot keywords and emojis, curiosity hook, long description with trending keywords, hashtags at the end (#shorts #brainrot #roblox + topic). See past notes in `notes/`.
+4. If an upload fails (quota, size, URL) do not retry more than once: keep going with the rest and report the release links so Carter can upload by hand.
+
+## 5. Record and report
+- Append each Short to `history.md` (number, premise, title, video id, date). Commit the new `vNN.py` files + `history.md` and push to the engine repo.
+- SendUserMessage to Carter: the 3 titles, YouTube links, scheduled time, a suggested pinned comment for each (Windsor cannot post comments), and any problems. Short and plain.

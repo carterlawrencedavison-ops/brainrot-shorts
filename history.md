@@ -1,0 +1,45 @@
+# History of Shorts made (never repeat a premise)
+
+- v1: Short 1 — 'In this town everybody goes out partying… except Dev' (Huss Huss Huss).
+- v2: Short 2 — GTA 6 finally came out (the 15 hour download).
+- v3: Short 3 — The saxophones are getting louder (December edition).
+- v4: Short 4 — The Jupiter Incident (2011): recovered black box tape.
+- v5: Short 5 — The Christmas bottle stack (Kung Fu bottle stack + 'go go go' + overthinking).
+- v6: Short 6 — The 1 in 137,600 token grind (Fortnite pirate shop token + 'paws at you hop online' + Wrapped season).
+- v7: Short 7 — Patrick (the rabbit who ignores everyone).
+- v8: Short 8 — Dom talks like Jason (one-word answers + two apples) meets the girlfriend's family.
+- v9: Short 9 — One Day Little Viking (the greatest battle: the Boxing Day sales).
+- v10: Short 10 — Uncle Ricky only has one move: walk in circles, 'what's up brah'.
+- v11: Short 11 — W Chews / L Nibbles: little Theo rates Christmas dinner.
+- v12: Short 12 — FOBI: fear of being included (every excuse gets a solution).
+- v13: Short 13 — I Hate Chess: Ethan (rating 400) vs Grandad.
+- v14: Short 14 — '2026 is the new 2016': cousin Zane brings back every 2016 trend at Christmas.
+- v15: Short 15 — Huss Huss Huss Part 2: while they're out partying btw (New Year's Eve).
+- v16: Short 16 — Overthinking one text: 'ok.' (Paid Me No Mind overthinking trend).
+- v17: Short 17 — Pleccative numbers: a kid invents a number that's neither positive nor negative.
+- v18: Short 18 — Ollie soft launches his relationship. It's Patrick the rabbit.
+- v19: Short 19 — Rock paper scissors for the last roast potato.
+- v20: Short 20 — Little brother eats all 24 advent calendar chocolates on December 1st.
+- v21: Short 21 — Nan learns brainrot and ruins (saves?) Christmas.
+- v22: Short 22 — Office Secret Santa: Kev draws the boss. Ten pound limit. He buys a cactus called Gerald.
+- v23: Short 23 — Dad assembles a flatpack toy kitchen on Christmas Eve. Six spare screws.
+- v24: Short 24 — Snow day snowman arms race with next door.
+- v25: Short 25 — 'We should all meet up before Christmas': six weeks of group chat planning, nobody turns up.
+- v26: Short 26 — 'I got so mad': little brother takes the last pig in blanket. YOU CHOOSE: let it go, or get SO mad.
+- v27: Short 27 — GTA 6 power cut at 99%. YOU CHOOSE: leave the room, or stay with him?
+- v28: Short 28 — Tries to act nonchalant at the school Christmas disco. YOU CHOOSE: stay nonchalant, or full send?
+- v29: Short 29 — 'In this town everyone gets a sweater on December 3rd'... except Kev. Nan knits him one with his own face on it.
+- v30: Short 30 — Dad tries the headstand push-up challenge and goes 'locked in'. YOU CHOOSE: spot him, or keep filming?
+- v31: Short 31 — Brr basket trend + 0-100% loading. Last slot: Mum's candle or one golden sprout? YOU CHOOSE.
+- v32: Short 32 — Nan learns the Jingle Bell Rock Brazil funk dance and challenges you to a dance battle. YOU CHOOSE: let her win, or full send?
+- v33: Short 33 — You catch the Christmas elf moving at 3AM. YOU CHOOSE: pretend you're asleep, or make a deal?
+- v34: Short 34 — Little brother only speaks Italian brainrot. YOU CHOOSE: learn it, or take his tablet?
+- v35: Short 35 — 'Wait, let me wipe the lens' reveal: Dad's Christmas lights vs next door. YOU CHOOSE: help him, or pull the plug?
+- v36: Short 36 — Pleccative Numbers 2: The Thidroom. ~26s seamless loop: the last line runs straight into the first.
+- v37: Short 37 — Trap Door Roulette... but it's my family at Christmas. ~32s, loops: 'pick a number' at both ends.
+- v38: Short 38 — He fell into the Christmas tree... and found a secret world. ~32s, loops back to 'putting the star on the tree'.
+- v39: Short 39 — Huss Huss Huss: Locked In for Mocks. ~30s, loops back to the desk.
+
+## Performance notes (Dec 2026, Windsor, 30 days)
+- Best: Pleccative Numbers 1 (1,620 views, 61% avg viewed, comments), Chess 70%, W Chews 69%, Kung Fu bottle 1,275 views / 63%.
+- Most 60 s Shorts sat at 30-50% viewed; Huss Part 2 only 242 views / 30%. Short (25-30 s) looping Shorts are the current direction.
