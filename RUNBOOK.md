@@ -21,7 +21,7 @@ Run every `python3 make.py ...` with those variables exported (prefix them on th
 - At least one of the 3 includes an early **YOU CHOOSE** A/B choice that shows both results (see `choices.py`, examples v31 v33 v35 v38).
 
 ## 3. Build each Short
-Next number = highest `vNN.py` in `engine/` + 1. Copy the structure of the newest files (v37 = scoreboard game show, v38 = choice + fantasy world, v39 = montage story).
+Claim numbers first: `git pull --rebase`, next number = highest `vNN.py` in `engine/` + 1, commit 3 stub files (`vNN.py` with just a docstring) and push straight away so a parallel run can't take the same numbers (if the push is rejected, pull and pick again). Copy the structure of the newest files (v37 = scoreboard game show, v38 = choice + fantasy world, v39 = montage story).
 
 **Module settings (always):**
 ```
@@ -54,7 +54,14 @@ Combine the previews into one contact sheet (PIL, 270x480 tiles) and LOOK at it 
 Then render: `./queue.sh vNN` (max 2 at once; ~4 min each). Log: `$SHORTS_OUT/log_vNN.txt` ends with `DONE <path>`. Check the file with ffprobe: 1080x1920, has audio, under 60 s.
 
 ## 4. Publish (Carter has authorised automatic public posting)
-1. Host the mp4s publicly: GitHub release on the public media repo (see `CONFIG.md`), one release per day, e.g. `gh release create day-YYYY-MM-DD --repo <media repo> --title ... --notes ...` (if it exists, `gh release upload ... --clobber`). URL: `https://github.com/<media repo>/releases/download/<tag>/<file>` (use file names with no spaces: `short-NN.mp4`).
+1. Host the mp4s publicly on this repo's batch branch (`media-a` = 08:30, `media-b` = 14:00, `media-c` = 18:00), replacing whatever was there:
+   ```
+   rm -rf /tmp/media && mkdir /tmp/media && cd /tmp/media && git init -q -b media-X
+   cp $SHORTS_OUT/<short files> ./short-NN.mp4   # names without spaces
+   git add . && git -c user.name=Claude -c user.email=noreply@anthropic.com commit -qm "batch YYYY-MM-DD X"
+   git remote add origin https://github.com/carterlawrencedavison-ops/brainrot-shorts && git push -f origin media-X
+   ```
+   Public URL: `https://raw.githubusercontent.com/carterlawrencedavison-ops/brainrot-shorts/media-X/short-NN.mp4` (check with `curl -sI` for HTTP 200). GitHub releases are NOT allowed from these sessions; don't try them.
 2. Windsor `execute_action`, connector `youtube`, action `upload_video`:
    `video_url`, `title` (≤100 chars, ends with ` #shorts`), `description` (≤5000), `tags` (15-20), `made_for_kids: false`, `category_id: "23"`,
    `privacy_status: "private"` + `publish_at: "<today>T08:30:00+00:00"` (or 14:00 / 18:00 UK; use +01:00 during British Summer Time) so YouTube makes it public at that exact time.
@@ -63,5 +70,5 @@ Then render: `./queue.sh vNN` (max 2 at once; ~4 min each). Log: `$SHORTS_OUT/lo
 4. If an upload fails (quota, size, URL) do not retry more than once: keep going with the rest and report the release links so Carter can upload by hand.
 
 ## 5. Record and report
-- Append each Short to `history.md` (number, premise, title, video id, date). Commit the new `vNN.py` files + `history.md` and push to the engine repo.
+- Append each Short to `history.md` (number, premise, title, video id, date). Commit the finished `vNN.py` files + `history.md`, `git pull --rebase`, and push to `main`.
 - SendUserMessage to Carter: the 3 titles, YouTube links, scheduled time, a suggested pinned comment for each (Windsor cannot post comments), and any problems. Short and plain.
