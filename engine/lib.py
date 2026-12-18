@@ -179,7 +179,7 @@ def face(out, f, p, t, st):
     br = p.get('brows')
     if br:
         for s in (-1, 1):
-            a = {'angry': -0.45, 'sad': 0.4, 'up': 0.0}[br] * s
+            a = {'angry': 0.45, 'sad': -0.4, 'up': 0.0}[br] * s
             out.append(box(M(f, T(0.27 * s, 0.38 + (0.06 if br == 'up' else 0), dz), Rz(a), S(0.3, 0.06, 0.04)), BLACK, 0, 0))
     mo = p.get('mouth', 'smile')
     talk = p.get('talk', 0.0)

@@ -34,7 +34,7 @@ def dog(root, t, mood='happy', stick=False, wag=1.0):
         out.append(box(M(hd, T(0.5 * s, 0.3, -0.05), Rz(0.25 * s), S(0.25, 0.7, 0.5)), dk))
         out.append(box(M(hd, T(0.25 * s, 0.18, 0.51), S(0.14, 0.2, 0.04)), BLACK, 0, 0))
         if mood == 'angry':
-            out.append(box(M(hd, T(0.25 * s, 0.36, 0.51), Rz(-0.5 * s), S(0.28, 0.06, 0.04)), BLACK, 0, 0))
+            out.append(box(M(hd, T(0.25 * s, 0.36, 0.51), Rz(0.5 * s), S(0.28, 0.06, 0.04)), BLACK, 0, 0))
     out.append(box(M(root, T(0, 1.75, -1.3), Rx(-0.7), Rz(math.sin(t * 14) * 0.6 * wag), T(0, 0.35, 0), S(0.22, 0.8, 0.22)), c))
     if stick:
         out.append(box(M(hd, T(0, -0.35, 0.8), S(2.2, 0.16, 0.16)), hexc('7a4e2c')))

@@ -227,6 +227,8 @@ def sfx(name):
         n = int(0.45 * SR); t = np.arange(n) / SR
         f = 900 + 700 * np.sin(t * 40)
         return bp(noise(n), 600, 3000) * np.abs(np.sin(t * 22)) * 0.35 + np.sin(2 * np.pi * np.cumsum(f) / SR) * 0.05 * np.exp(-t * 4)
+    if name == 'bong':  # big church bell
+        return sum(tone(f, 2.6, 'sine', v, .003, dd) for f, v, dd in ((98, .30, 1.3), (196, .26, 1.0), (233, .16, .8), (294, .14, .6), (392, .14, .5), (523, .07, .3), (660, .05, .2)))
     if name == 'beep':  # contactless card reader
         n = int(0.16 * SR); t = np.arange(n) / SR
         return np.sin(2 * np.pi * 1960 * t) * np.minimum(1, np.minimum(t, 0.16 - t) / 0.006) * 0.3
