@@ -227,6 +227,9 @@ def sfx(name):
         n = int(0.45 * SR); t = np.arange(n) / SR
         f = 900 + 700 * np.sin(t * 40)
         return bp(noise(n), 600, 3000) * np.abs(np.sin(t * 22)) * 0.35 + np.sin(2 * np.pi * np.cumsum(f) / SR) * 0.05 * np.exp(-t * 4)
+    if name == 'beep':  # contactless card reader
+        n = int(0.16 * SR); t = np.arange(n) / SR
+        return np.sin(2 * np.pi * 1960 * t) * np.minimum(1, np.minimum(t, 0.16 - t) / 0.006) * 0.3
     if name == 'pop':
         n = int(0.12 * SR); t = np.arange(n) / SR
         return np.sin(2 * np.pi * (500 + 900 * np.exp(-t * 60)) * t) * np.exp(-t * 40) * 0.3
