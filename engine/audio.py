@@ -9,7 +9,7 @@ def kokoro():
     global _K
     if _K is None:
         from kokoro_onnx import Kokoro
-        _K = Kokoro('/home/claude/tts/kokoro-v1.0.onnx', '/home/claude/tts/voices-v1.0.bin')
+        _K = Kokoro(os.path.join(os.environ.get('SHORTS_KOKORO', '/home/claude/tts'), 'kokoro-v1.0.onnx'), os.path.join(os.environ.get('SHORTS_KOKORO', '/home/claude/tts'), 'voices-v1.0.bin'))
     return _K
 
 VOICE_MIX = (('am_puck', 0.6), ('am_michael', 0.4))

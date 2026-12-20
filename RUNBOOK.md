@@ -5,7 +5,7 @@ You are making and posting brainrot/meme YouTube Shorts for Carter's channel, un
 ## 0. Setup (every run)
 ```
 cd <repo> && bash setup.sh          # installs packages, downloads Voice 8, smoke-tests (~1-2 min)
-export SHORTS_TTS=$HOME/shorts_tts SHORTS_OUT=$HOME/shorts_out SHORTS_CACHE=$HOME/shorts_cache
+export SHORTS_KOKORO=$HOME/shorts_kokoro SHORTS_TTS=$HOME/shorts_tts SHORTS_OUT=$HOME/shorts_out SHORTS_CACHE=$HOME/shorts_cache
 cd engine
 ```
 Run every `python3 make.py ...` with those variables exported (prefix them on the same command line).
@@ -41,7 +41,7 @@ Claim numbers first: `git pull --rebase`, next number = highest `vNN.py` in `eng
 
 **Module settings (always):**
 ```
-HOOK = None; VOICE = 'northern'; HANDHELD = True; GRADE = True; EXPRESSIVE = True
+HOOK = None; VOICE = <the voice in CONFIG.md>; HANDHELD = True; GRADE = True; EXPRESSIVE = True
 MUSIC = 'trap' | 'xmas' | 'lofi' | 'party' ; BPM ; MUSIC_GAIN 0.12-0.15
 CAP_FIX = {spoken: shown}  (e.g. numbers as digits)   HIGHLIGHT = [lower-case caption words to colour]
 ```
