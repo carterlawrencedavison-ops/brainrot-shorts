@@ -78,13 +78,42 @@ Then render: `./queue.sh vNN` (max 2 at once; ~4 min each). Log: `$SHORTS_OUT/lo
    git remote add origin https://github.com/carterlawrencedavison-ops/brainrot-shorts && git push -f origin media-X
    ```
    Public URL: `https://raw.githubusercontent.com/carterlawrencedavison-ops/brainrot-shorts/media-X/short-NN.mp4` (check with `curl -sI` for HTTP 200). GitHub releases are NOT allowed from these sessions; don't try them.
-2. Windsor `execute_action`, connector `youtube`, action `upload_video`:
-   `video_url`, `title` (≤100 chars, ends with ` #shorts`), `description` (≤5000), `tags` (15-20), `made_for_kids: false`, `category_id: "23"`,
-   `privacy_status: "private"` + `publish_at: "<today>T08:30:00+00:00"` (or 14:00 / 18:00 UK; use +01:00 during British Summer Time) so YouTube makes it public at that exact time.
-   If that time has already passed, upload with `privacy_status: "public"` and no publish_at.
+2. Upload each Short through YouTube Studio in the built-in browser on Carter's Mac (no daily cap; Windsor's free plan allows only 1 upload a day). Carter asked for this on 2026-12-29 and is signed in there (channel UC4BocV9o4C_6iiEeFpKIJww).
+   - Load the `built-in-browser` skill, then the `mcp__remote-devices__Claude_Browser__*` tools in one ToolSearch call.
+   - For each Short, open a fresh tab with `preview_start` at `https://studio.youtube.com/channel/UC4BocV9o4C_6iiEeFpKIJww/videos/upload?d=ud`, wait ~3s, then with `javascript_tool` run the snippet below (fill URL, T, D, TAGS). It fetches the mp4 from the raw GitHub URL into the page's file box, fills title, description, not-made-for-kids and tags, clicks Next three times, picks Private, reads the video id and saves.
+   ```js
+   const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+   const URL_='https://raw.githubusercontent.com/carterlawrencedavison-ops/brainrot-shorts/media-X/short-NN.mp4';
+   const T=`...title... #shorts`, D=`...description...`, TAGS=`tag one, tag two, ...`;
+   await sleep(1500); const inp=document.querySelector('input[type=file]');
+   const b=await (await fetch(URL_)).blob(); const dt=new DataTransfer();
+   dt.items.add(new File([b],'short-NN.mp4',{type:'video/mp4'})); inp.files=dt.files; inp.dispatchEvent(new Event('change',{bubbles:true}));
+   await sleep(6000);
+   function box(sel,txt){const e=document.querySelector(sel);e.focus();document.execCommand('selectAll',false,null);document.execCommand('insertText',false,txt);}
+   box('#title-textarea #textbox',T); await sleep(400); box('#description-textarea #textbox',D); await sleep(400);
+   document.querySelector('tp-yt-paper-radio-button[name="VIDEO_MADE_FOR_KIDS_NOT_MFK"]').click(); await sleep(300);
+   document.querySelector('#toggle-button')?.click(); await sleep(1200);
+   const tg=document.querySelector('#tags-container input, ytcp-free-text-chip-bar input'); tg.focus(); document.execCommand('insertText',false,TAGS+','); await sleep(800);
+   for(let i=0;i<3;i++){document.querySelector('#next-button').click(); await sleep(1500);}
+   document.querySelector('tp-yt-paper-radio-button[name="PRIVATE"]')?.click(); await sleep(800);
+   document.querySelector('#done-button').click(); await sleep(4000);
+   [...new Set([...document.querySelectorAll('a[href]')].map(a=>a.href).filter(h=>/youtube\.com\/shorts\/[\w-]{11}|youtu\.be\/[\w-]{11}/.test(h)))]
+   ```
+   The result should be one link like `https://youtube.com/shorts/<id>` (the id is the last part); if it isn't exactly one, take a screenshot and work it out from the page. Take a small screenshot if anything looks off. Close the tab when done (`tabs_close`).
+   - Then Windsor `youtube_update_video_details` (account `149613`, the video id): `category_id: "23"`, `publish_at: "<today>T08:30:00+00:00"` (or 14:00 / 18:00; +01:00 during British Summer Time). If that time has passed, use `privacy_status: "public"` instead. (Setting the time in Studio's own time box doesn't stick, so always set it with Windsor; editing details doesn't count towards Windsor's upload limit.)
+   - Fallback if the browser can't be reached (Mac asleep or the Claude app closed) or the snippet fails twice: Windsor `execute_action` `upload_video` with `video_url`, `title`, `description`, `tags`, `made_for_kids: false`, `category_id: "23"`, `privacy_status: "private"` + `publish_at` as above. That only works once a day; leave the rest on the media branch and say so in the report.
 3. Titles/descriptions style: packed with brainrot keywords and emojis, curiosity hook, long description with trending keywords, hashtags at the end (#shorts #brainrot #roblox + topic). See past notes in `notes/`.
-4. If an upload fails (quota, size, URL) do not retry more than once: keep going with the rest and report the release links so Carter can upload by hand.
+4. If an upload fails, do not retry more than once: keep going with the rest and report which ones are still waiting on the media branch.
 
 ## 5. Record and report
 - Append each Short to `history.md` (number, premise, title, video id, date). Commit the finished `vNN.py` files + `history.md`, `git pull --rebase`, and push to `main`.
 - SendUserMessage to Carter: the 3 titles, YouTube links, scheduled time, a suggested pinned comment for each (Windsor cannot post comments), and any problems. Short and plain.
+
+## 6. Evening uploader run (separate scheduled task, needs Carter's Mac)
+Carter asked on 2026-12-29 for everything to post with nothing for him to do. Windsor's free plan posts only 1 Short a day, so a separate evening run uploads the rest through YouTube Studio in the built-in browser on his Mac (section 4 step 2 has the exact steps and snippet).
+1. Pull main, read history.md, and list the mp4s on `media-a`, `media-b` and `media-c` (`git fetch origin media-a media-b media-c && git ls-tree origin/media-X`).
+2. Waiting = every short-NN.mp4 whose history.md entry has no video id (look for "NOT UPLOADED" with no later "Uploaded"). Skip anything older than 3 days or with a time-bound topic that has passed (e.g. a New Year's Eve Short after 1 January), and note it in the report.
+3. Upload each waiting Short (title, description, tags from its `notes/Upload notes - shorts ... .md` file; if missing, write them in the style of section 4 step 3), oldest first, then schedule each with Windsor `youtube_update_video_details` (category "23", publish_at). Spread them over tomorrow, one per slot, in this order: 10:00, 12:00, 16:00, 20:00, 11:00, 15:00, 19:00, 21:00, 09:30, 13:00, 17:00 (UK time; +01:00 in British Summer Time). The morning batch's own upload already takes 08:30. Never more than 11 in a day; leave the rest for the next evening.
+4. Update each history.md entry with "Uploaded YYYY-MM-DD via browser: <id>, scheduled public <time> UK", commit and push to main.
+5. If the browser can't be reached (Mac asleep or the Claude app closed), do nothing else and send Carter one line saying the Shorts are waiting and will go up on the next evening run once his Mac and the Claude app are on.
+6. SendUserMessage to Carter: how many went up, their titles and times, and anything skipped. Short and plain.
